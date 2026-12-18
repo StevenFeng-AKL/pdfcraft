@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { ArrowRight, Zap, Wrench, Lock, Sparkles, Edit, FileImage, FolderOpen, Settings, ShieldCheck, Star, LayoutGrid } from 'lucide-react';
+import { ArrowRight, Sparkles, Edit, FileImage, FolderOpen, Settings, ShieldCheck, Star } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ToolGrid } from '@/components/tools/ToolGrid';
@@ -29,28 +29,6 @@ export default function HomePageClient({ locale, localizedToolContent }: HomePag
   const t = useTranslations();
   const allTools = getAllTools();
   const popularTools = getPopularTools();
-
-  // Feature highlights (same as before)
-  const features = [
-    {
-      icon: ShieldCheck,
-      titleKey: 'home.features.privacy.title',
-      descriptionKey: 'home.features.privacy.description',
-      color: 'text-green-500',
-    },
-    {
-      icon: Zap,
-      titleKey: 'home.features.free.title',
-      descriptionKey: 'home.features.free.description',
-      color: 'text-yellow-500',
-    },
-    {
-      icon: Wrench,
-      titleKey: 'home.features.powerful.title',
-      descriptionKey: 'home.features.powerful.description',
-      color: 'text-blue-500',
-    },
-  ];
 
   // Category icons mapping
   const categoryIcons: Record<ToolCategory, typeof Edit> = {
@@ -88,7 +66,7 @@ export default function HomePageClient({ locale, localizedToolContent }: HomePag
       <main id="main-content" className="flex-1 relative" tabIndex={-1}>
         {/* Hero Section */}
         <section
-          className="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28"
+          className="relative overflow-hidden pt-28 pb-12 lg:pt-32 lg:pb-14"
           aria-labelledby="hero-title"
         >
           {/* Animated Background Blobs */}
@@ -109,70 +87,14 @@ export default function HomePageClient({ locale, localizedToolContent }: HomePag
               </div>
 
               {/* Hero Title */}
-              <h1 id="hero-title" className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-                <span className="text-[hsl(var(--color-foreground))]">{t('home.hero.title')} </span>
-                <span className="text-gradient block mt-1 pb-2">{t('home.hero.highlight')}</span>
+              <h1 id="hero-title" className="text-gradient text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-5 pb-1">
+                {t('home.hero.highlight')}
               </h1>
 
               {/* Hero Subtitle */}
-              <p className="text-lg text-[hsl(var(--color-muted-foreground))] mb-8 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg text-[hsl(var(--color-muted-foreground))] max-w-2xl mx-auto leading-relaxed">
                 {t('home.hero.subtitle')}
               </p>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3.5 justify-center items-center">
-                <Link href={`/${locale}/studio`}>
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    className="h-11 px-7 text-base shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all hover:-translate-y-0.5 gap-2"
-                  >
-                    <Sparkles className="h-4 w-4" aria-hidden="true" />
-                    <span>{locale === 'zh' ? '进入 Studio 工作台' : 'Open PDF Studio'}</span>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/20 text-white leading-none">
-                      NEW
-                    </span>
-                  </Button>
-                </Link>
-                <Link href={`/${locale}/tools`}>
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="h-11 px-6 text-base transition-all hover:-translate-y-0.5 gap-2 bg-[hsl(var(--color-card)/0.6)] backdrop-blur-sm"
-                  >
-                    <LayoutGrid className="h-4 w-4 text-[hsl(var(--color-muted-foreground))]" aria-hidden="true" />
-                    <span>{t('home.hero.cta')}</span>
-                  </Button>
-                </Link>
-                <div className="flex items-center gap-2 text-sm text-[hsl(var(--color-muted-foreground))] bg-[hsl(var(--color-background)/0.5)] px-4 py-2 rounded-full border border-[hsl(var(--color-border))] backdrop-blur-sm">
-                  <Lock className="h-4 w-4 text-green-500" aria-hidden="true" />
-                  <span>{t('common.footer.privacyBadge')}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section className="py-12 relative z-20" aria-label="Features">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {features.map((feature, index) => {
-                const Icon = feature.icon;
-                return (
-                  <Card key={index} className="p-6 text-center glass-card border-0 hover:-translate-y-1 transition-transform duration-300" hover={false}>
-                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[hsl(var(--color-primary)/0.1)] mb-4 text-[hsl(var(--color-primary))]">
-                      <Icon className={`h-6 w-6 ${feature.color}`} aria-hidden="true" />
-                    </div>
-                    <h3 className="text-lg font-bold text-[hsl(var(--color-foreground))] mb-2">
-                      {t(feature.titleKey)}
-                    </h3>
-                    <p className="text-sm text-[hsl(var(--color-muted-foreground))] leading-relaxed">
-                      {t(feature.descriptionKey)}
-                    </p>
-                  </Card>
-                );
-              })}
             </div>
           </div>
         </section>
